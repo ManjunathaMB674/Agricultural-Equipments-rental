@@ -84,7 +84,8 @@ if ($user_role == 'owner') {
                     <th>Start Date</th>
                     <th>End Date</th>
                     <th>Total Cost</th>
-                    <th>Status</th>
+                    <th>Booking Status</th>
+                    <th>Payment Status</th>
                     <th>Action</th>
                 </tr>
                 <?php while ($row = $bookings_result->fetch_assoc()): ?>
@@ -96,10 +97,16 @@ if ($user_role == 'owner') {
                         <td><?php echo $row['end_date']; ?></td>
                         <td>$<?php echo $row['total_cost']; ?></td>
                         <td><span class="booking-status status-<?php echo $row['status']; ?>"><?php echo ucfirst($row['status']); ?></span></td>
+                        <td><span class="booking-status status-<?php echo $row['payment_status']; ?>"><?php echo ucfirst($row['payment_status']); ?></span></td>
                         <td>
                             <?php if ($row['status'] == 'pending'): ?>
                                 <a href="approve_booking.php?id=<?php echo $row['id']; ?>&action=approve">Approve</a> |
                                 <a href="approve_booking.php?id=<?php echo $row['id']; ?>&action=reject">Reject</a>
+                            <?php elseif ($row['status'] == 'approved' && $row['payment_status'] == 'pending'): ?>
+                                <a href="approve_booking.php?id=<?php echo $row['id']; ?>&action=mark_paid">Mark Paid</a>
+                            <?php endif; ?>
+                            <?php if ($row['payment_status'] == 'paid'): ?>
+                                <a href="payment_bill.php?id=<?php echo $row['id']; ?>" target="_blank">View Bill</a>
                             <?php endif; ?>
                         </td>
                     </tr>

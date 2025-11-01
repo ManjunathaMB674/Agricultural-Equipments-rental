@@ -22,6 +22,16 @@ if ($action == 'approve' || $action == 'reject') {
         $message = "Failed to update booking.";
     }
     $stmt->close();
+} elseif ($action == 'mark_paid') {
+    $stmt = $conn->prepare("UPDATE bookings SET payment_status = 'paid', payment_date = NOW() WHERE id = ?");
+    $stmt->bind_param("i", $booking_id);
+
+    if ($stmt->execute()) {
+        $message = "Payment marked as completed.";
+    } else {
+        $message = "Failed to update payment status.";
+    }
+    $stmt->close();
 }
 
 header("Location: owner_dashboard.php?message=" . urlencode($message));

@@ -8,13 +8,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
     $role = $_POST['role'];
     $aadhaar = ($role == 'farmer') ? $_POST['aadhaar'] : NULL;
+    $status = ($role == 'owner') ? 'pending' : 'approved'; // Owners need approval
 
     // Basic Aadhaar validation for farmers
     if ($role == 'farmer' && (!preg_match('/^\d{12}$/', $aadhaar))) {
         $error = "Aadhaar must be 12 digits.";
     } else {
-        $stmt = $conn->prepare("INSERT INTO users (name, email, password, role, aadhaar) VALUES (?, ?, ?, ?, ?)");
-        $stmt->bind_param("sssss", $name, $email, $password, $role, $aadhaar);
+        $stmt = $conn->prepare("INSERT INTO users (name, email, password, role, aadhaar, status) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param("ssssss", $name, $email, $password, $role, $aadhaar, $status);
 
         if ($stmt->execute()) {
             header("Location: login.php");

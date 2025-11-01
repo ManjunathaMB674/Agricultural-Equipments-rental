@@ -11,6 +11,7 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     role ENUM('farmer', 'owner', 'admin') NOT NULL,
     aadhaar VARCHAR(12) NULL, -- Only for farmers
+    status ENUM('pending', 'approved') DEFAULT 'approved',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -38,6 +39,8 @@ CREATE TABLE bookings (
     end_date DATE NOT NULL,
     status ENUM('pending', 'approved', 'rejected', 'cancelled') DEFAULT 'pending',
     total_cost DECIMAL(10,2) NOT NULL,
+    payment_status ENUM('pending', 'paid') DEFAULT 'pending',
+    payment_date TIMESTAMP NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (farmer_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (equipment_id) REFERENCES equipment(id) ON DELETE CASCADE
